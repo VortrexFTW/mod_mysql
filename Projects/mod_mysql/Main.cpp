@@ -421,7 +421,7 @@ void ModuleRegister()
 	
 	//printf("Result.numRows property registered");
 
-	g_ResultClass.RegisterFunction("fetchAssoc", [](Galactic3D::Interfaces::INativeState* pState, int32_t argc, void* pUser) {
+	g_ResultClass.RegisterFunction("numFields", [](Galactic3D::Interfaces::INativeState* pState, int32_t argc, void* pUser) {
 		SDK_TRY;
 
 		SDK::State State(pState);
