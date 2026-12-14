@@ -4,3 +4,5 @@
 /bin
 /include
 /share
+/dist
+/cross/.build

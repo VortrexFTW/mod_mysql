@@ -6,7 +6,7 @@
 #include <GalacticStrongPtr.h>
 
 #pragma region "Internal"
-#if defined(_MSC_VER)
+#if defined(_WIN32)
 #define DLL_EXPORT __declspec(dllexport)
 #elif defined(__GNUC__)
 #define DLL_EXPORT __attribute__((visibility("default")))
