@@ -83,10 +83,21 @@ void ModuleRegister()
 			return pState->SetError("[MySQL] connect: MySQL initialization failed");
 		}
 
+		// utf8mb4 is the default charset of current MySQL and MariaDB servers
+		mysql_options(pMySQL, MYSQL_SET_CHARSET_NAME, "utf8mb4");
+
+		// Use TLS whenever the server offers it, without rejecting self-signed
+		// server certificates (same as libmysql's default "PREFERRED" mode).
+		// Falls back to an unencrypted connection if the server has no TLS.
+		my_bool bTrue = 1, bFalse = 0;
+		mysql_options(pMySQL, MYSQL_OPT_SSL_ENFORCE, &bTrue);
+		mysql_options(pMySQL, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &bFalse);
+
 		if (!mysql_real_connect(pMySQL, szHostname, szUsername, szPassword, szDatabase, iPort, 0, 0))
 		{
+			bool bResult = pState->SetError("[MySQL] connect: %s (%i)", mysql_error(pMySQL), mysql_errno(pMySQL));
 			mysql_close(pMySQL);
-			return pState->SetError("[MySQL] connect: %s (%i)", mysql_error(pMySQL), mysql_errno(pMySQL));
+			return bResult;
 		}
 
 		SDK::ClassValue<CConnection, g_ConnectionClass> Value(new CConnection(pMySQL));
