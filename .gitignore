@@ -6,3 +6,4 @@
 /share
 /dist
 /cross/.build
+/cross/.cache
